@@ -1,0 +1,46 @@
+run_id: E04-001
+status: pass
+model_family: 2D_shallow_sheet_dynamic_U2
+reference_model: Path_B_virtual_thickness_2xS14S_equiv_10um
+geometry: axisymmetric
+initial_condition: conserved_bare_bulk_Mtot_0p500
+parameters:
+  h_i: 25.0
+  Pe_perp: 4754.709857
+  Re_0: 14.955931
+  Sc: 288.866600
+  epsilon_0: 1.049075
+  Pe_nu_perp: 16.459881
+  Bi: 1.0
+  C: 2.070312
+  La: 0.579688
+  A_F: 1.786918
+numerics:
+  N_r: 256
+  N_s: 20
+  dt: adaptive_Strang_max0.25
+  solver_tolerance: rtol=1e-6,atol=1e-9
+  code_commit: workspace_d_paper_research
+recovery_definition:
+  metric: range
+  epsilon: 0.05
+  hold_time: 0.0
+  front_definition: argmax_grad_sigma_and_front05
+outputs:
+  t_rec: null
+  recovery_status: completed
+  mass_error: 3.637979e-11
+  min_concentration: 0.000000e+00
+  front_error: null
+  wall_clock_time: 45.3216
+  peak_ram_gib: 0.190
+  peak_vram_gib: 0.0
+  actual_cu: 0.0
+execution:
+  backend: local_cpu
+  hardware: Ryzen7-7800X3D
+  precision: FP64
+  threads: 1
+  deadline: 2026-11-30T21:01:06+09:00
+  checkpoint: simulations/reference_runs/E04-001_PathA_S14S_bare_dynU2_Pe4755.h5
+notes: 'Controlled Path A isolation: vary Pe_perp via D_b only while fixing Re_0, M_0, eps_0, Pe_nu_perp, C, La, Bi at 2xS14S 25um.'

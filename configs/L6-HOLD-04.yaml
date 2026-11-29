@@ -1,0 +1,50 @@
+run_id: L6-HOLD-04
+status: pass
+model_family: L6_self_consistent_reduced_order_Nz4
+reference_model: RecC_Bi0p2_pe1e4.h5
+geometry: axisymmetric
+initial_condition: canonical_Gaussian_bare_bulk
+parameters:
+  h_i: null
+  Pe_perp: 10000.0
+  Re_0: 20.0
+  Sc: null
+  epsilon_0: null
+  Pe_nu_perp: 0.0
+  Bi: 0.2
+  C: 20.000000
+  La: 2.0
+  Lambda_d: 0.05
+  A_F: 1.787
+  M_0: 1.0
+numerics:
+  N_r: 256
+  N_s: 4
+  dt: adaptive_Strang_max0.25
+  solver_tolerance: rtol=3e-6,atol=1e-8
+  code_commit: workspace_d_paper_research
+recovery_definition:
+  metric: signed_mid_minus_surf
+  epsilon: 0.05
+  hold_time: 0.0
+  front_definition: argmax_grad_sigma
+outputs:
+  t_rec: 16.162188
+  t_rec_r0_0p40: 18.485003
+  recovery_status: recovered
+  mass_error: 2.546585e-11
+  surf_error: 5.325535e-11
+  min_concentration: 0.000000e+00
+  front_error: 0.003752
+  wall_clock_time: 6.1056
+  peak_ram_gib: 0.140
+  peak_vram_gib: 0.0
+  actual_cu: 0.0
+execution:
+  backend: local_cpu
+  hardware: Ryzen7-7800X3D
+  precision: FP64
+  threads: 1
+  deadline: 2026-12-01T17:01:06+09:00
+  checkpoint: simulations/reduced_order_L6/L6-HOLD-04_Nz4.h5
+notes: 'L6 holdout run Nz_red=4 (DOF reduction 5.0x); err_t20=3.12%, err_t40=3.67%, h5_ratio=1.1184'

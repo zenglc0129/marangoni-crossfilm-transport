@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite this research software using the metadata below.
+title: Thinning-induced recovery of cross-film transport in inertial Marangoni-driven liquid sheets
+type: software
+authors:
+  - family-names: Zeng
+    given-names: Liangcai
+    orcid: https://orcid.org/0009-0000-3726-6900
+  - family-names: Jia
+    given-names: Guozhu
+    orcid: https://orcid.org/0000-0002-1650-4276

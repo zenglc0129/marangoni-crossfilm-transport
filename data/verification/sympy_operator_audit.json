@@ -1,0 +1,150 @@
+{
+  "task_id": "D2-A",
+  "owner": "Subagent A (Theory & Originality)",
+  "sympy_version": "1.14.0",
+  "numpy_version": "2.4.6",
+  "omp_num_threads": "1",
+  "audits": {
+    "A01_governing_factors_and_galerkin_U2": {
+      "status": "PASS",
+      "tau_D_full_over_half": 4,
+      "neumann_eig_sym_over_asym": 4,
+      "trouton_operator_residuals": {
+        "j=0": "0",
+        "j=1": "0"
+      },
+      "reynolds_stress_identity_residual": 0,
+      "continuity_2d_sdot_residual": 0,
+      "galerkin_U2_code_match_residual": 0,
+      "galerkin_1mode_rate": 60.0,
+      "exact_neumann_1st_rate": 39.47841760435743,
+      "galerkin_1mode_over_exact_ratio": 1.5198177546350666,
+      "galerkin_2mode_rates": [
+        39.76486849066671,
+        380.2351315093333
+      ],
+      "sorptive_flux_factor2_consistency_residual": 0
+    },
+    "A02_A13_stretched_laplacian_and_tilted_bc": {
+      "status": "PASS",
+      "nonconservative_laplacian_residual": 0,
+      "conservative_divergence_residual": 0,
+      "tilted_top_normal_flux_match_residual": 0,
+      "tilted_bottom_normal_flux_match_residual": 0,
+      "omitted_interior_terms_in_slope_only_model": [
+        "eps_0^2 * (d_rr c + (j/r)*d_r c)",
+        "-2 * eps_0^2 * (s * h_r / h) * d_rs c",
+        "+2 * eps_0^2 * (s * h_r^2 / h^2) * d_s c",
+        "-eps_0^2 * (s / h) * (h_rr + (j/r)*h_r) * d_s c"
+      ],
+      "omitted_boundary_terms_at_s_half": [
+        "-0.5 * eps_0^2 * h_r * d_r c|_{s=1/2}",
+        "arclength Jacobian sqrt(1 + 0.25 * eps_0^2 * h_r^2) multiplying Robin source"
+      ]
+    },
+    "A03_A04_A05_duhamel_phi_and_scaling": {
+      "status": "PASS",
+      "duhamel_moments": {
+        "M0_leading": "1/4",
+        "M1_first_deriv": "-1/192",
+        "M2_second_deriv": "+1/7680",
+        "M3_third_deriv": "-17/5160960"
+      },
+      "qs_mid_minus_surf": "q_w / 4",
+      "qs_linf_from_mean": "q_w / 6 (at s = +-1/2) vs q_w / 12 (at s = 0)",
+      "frumkin_Phi_eq_residual": 0,
+      "general_beta_kinematic_invariant": "beta / (2*beta + 1)",
+      "general_recovery_exponent": "1 / (2*beta + 1)"
+    },
+    "A10_bi_trend_contradiction_forensics": {
+      "status": "BUG_IDENTIFIED_AND_ROOT_CAUSED",
+      "1d_Bi_sweep_beta1": {
+        "0.2": {
+          "peak_delta": 0.549604,
+          "tau_rec_eps002": 2.236072
+        },
+        "1.0": {
+          "peak_delta": 0.753808,
+          "tau_rec_eps002": 2.17998
+        },
+        "10.0": {
+          "peak_delta": 0.910476,
+          "tau_rec_eps002": 2.167043
+        },
+        "50.0": {
+          "peak_delta": 0.938331,
+          "tau_rec_eps002": 2.16588
+        }
+      },
+      "2d_PDE_Bi_comparison_eps005": {
+        "0.2": {
+          "t_rec_PDE": 17.831,
+          "tau_PDE": 1.51614
+        },
+        "10.0": {
+          "t_rec_PDE": 13.292,
+          "tau_PDE": 0.821289
+        },
+        "50.0": {
+          "t_rec_PDE": 12.6227,
+          "tau_PDE": 0.696407
+        }
+      },
+      "root_cause_1_text_vs_data": "Under bare-interface bulk-only ICs (c(s,0)=1, theta(0)=0), small Bi throttles initial kinetic uptake so peak_delta DECREASES as Bi decreases (0.9383 at Bi=50 -> 0.5496 at Bi=0.2), opposite to SM S1.3 L42. Small Bi instead elevates late-time catch-up flux, delaying t_rec and tau_rec (tau_PDE = 1.516 at Bi=0.2 vs 0.696 at Bi=50).",
+      "root_cause_2_axis_mixing": "plot_all_figures.py L569 plots low-C mean concentration c_bar_rec (~1.17e-3) as a horizontal line on the linear [0, 1.05] peak_delta axis, conflating two distinct physical quantities."
+    },
+    "A14_asymmetric_stress_and_lens_symmetry": {
+      "status": "PASS",
+      "even_U2_compatibility_condition": "dPi_plus - dPi_minus == 0 (strictly requires symmetric interfacial stress gradients)",
+      "mixed_U1_U2_boundary_fit": {
+        "U1": "-(h / (2*mu)) * (dPi_plus - dPi_minus)",
+        "U2": "-(h / (2*mu)) * (dPi_plus + dPi_minus)"
+      },
+      "code_2d_lens_top_symmetry_finding": "s8s_s14s_2x2_shear_ic.py solves on s_z in [0, 1/2] with d_sz c|_{0}=0; therefore 'conserved_lens_top' in 2D represents symmetric near-surface layers at BOTH z=+h/2 and z=-h/2, NOT one-sided top-only deposition."
+    },
+    "A17_local_parcel_inventory_conservation": {
+      "status": "PASS",
+      "lagrangian_Mp_identity_residual": 0,
+      "sorption_cancellation_residual": 0,
+      "quasi_steady_shear_covariance_flux": "-U_2 * q_w / 180",
+      "symmetric_surface_slip_flux": "+U_2 * theta / (6 * C_cap)",
+      "non_conservation_mechanisms": [
+        "Radial divergence of bulk shear-concentration covariance r^-j d_r(r^j h <u' c'>)",
+        "Radial divergence of interfacial slip flux r^-j d_r(r^j (u_s - u_bar) theta / C)",
+        "Radial bulk and surface Fickian diffusion fluxes (Pe_b^-1, Pe_s^-1)"
+      ]
+    },
+    "A19_discrete_m_matrix_positivity": {
+      "status": "PASS",
+      "robin_half_cell_algebraic_residual": 0,
+      "stiff_test_params": "Pe_perp=1e6, Bi=1e3, h=0.01, C=20, La=2, Nz=20",
+      "max_abs_L_kk": 47.99488081906894,
+      "dt_positivity_bound_CN": 0.041671110874086724,
+      "dt_positivity_bound_TRBDF2": 0.07113703595272994,
+      "BE_inv_min_entry_at_dt0p5": 0.00011010699500676586,
+      "TRBDF2_stage1_min_propagator_entry_at_dt0p5": -0.7057034617076786,
+      "TRBDF2_stage1_min_propagator_entry_at_0p99_dt_bound": 1.3086569411102013e-13
+    },
+    "A21_eshima_2026_nondim_equivalence": {
+      "status": "PASS",
+      "pancake_bare_bulk_ic": {
+        "L_c_over_L": "1",
+        "DeltaSigma_c_over_DeltaSigma_0": "1 / (1 + 2*Lambda_d)",
+        "T_c_over_T": "sqrt(1 + 2*Lambda_d)",
+        "M_over_M_0": "1 / (1 + 2*Lambda_d)",
+        "Re_over_Re_0": "1 / sqrt(1 + 2*Lambda_d)",
+        "Bi_esh_over_Bi_ours": "sqrt(1 + 2*Lambda_d)",
+        "Pe_perp_esh_over_Pe_perp_ours": "1 / sqrt(1 + 2*Lambda_d)"
+      },
+      "equilibrium_ic_Gamma_eq_c": {
+        "DeltaSigma_c_over_DeltaSigma_0": "1 (exact 1:1 identity of all dimensionless parameters)",
+        "T_c_over_T": "1",
+        "M_over_M_0": "1",
+        "Re_over_Re_0": "1",
+        "Bi_esh_over_Bi_ours": "1",
+        "Pe_perp_esh_over_Pe_perp_ours": "1"
+      }
+    }
+  },
+  "wall_clock_seconds": 3.4036
+}
