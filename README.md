@@ -28,4 +28,10 @@ The integrity check reads the 42 archived benchmark records and verifies the SHA
 
 The four-case L6 holdout is exploratory. The paired median recovery-time error is 3.82%, compared with 16.01% for L4 and 2.20% for conditional L5. The maximum L6 outer-parcel error is 28.44%.
 
+## Submission tables and figure 6
+
+- [Table 4](data/derived/manuscript_table4.csv) records the submission values alongside the unrounded inputs. The two last-digit display differences are the S14S lens threshold-front prefactor (1.310, raw 1.3094953425) and the S8S bare-bulk plug gradient-front prefactor (3.434, raw 3.4334979080).
+- [Table S7(a)](data/derived/manuscript_table_s7a.csv) reports three matched similarity comparisons and a separate near-zero-Péclet check. The original H01 audit CSV remains a historical record. The submission CSV records the actual Péclet number (0.001), and the same-parameter depth-averaged terminal errors (0.018% for minimum thickness and 0.051% for front radius). Blank BVP entries indicate unmatched configurations.
+- The Figure 6 SVG is the asset embedded in the Word submission. The [plotting code](scripts/plot/build_jfm_figures.py) generates PDF and SVG versions using the high-resolution PDE and history-based estimate in panel (b). Table S4 reports the same-grid L6 comparison.
+
 Licence terms are pending author confirmation. See `CITATION.cff` for citation metadata.

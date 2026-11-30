@@ -484,7 +484,7 @@ def fig06_core_rim_and_local_scales() -> None:
     ax.set_xlabel(r"Normalised radius $r / r_f$")
     ax.set_ylabel(r"Stretched coordinate $s$")
     ax.set_yticks([0.0, 0.25, 0.5])
-    panel_label(ax, "(a)", x=-0.22, y=1.07)
+    panel_label(ax, "(a)", x=0.0, y=1.10)
 
     # (b) Time evolution of centre-connected R_PDE/rf vs R_hist/rf (from B03_Pe3e4_Nr2048)
     ax = axes[1]
@@ -509,31 +509,15 @@ def fig06_core_rim_and_local_scales() -> None:
         rpde_over_rf.append(rpde / rf_k)
         t_valid.append(float(t[k]))
 
-    # Also plot R_PDE/rf from L6-HOLD-01 (S2A_pe_3e4 at Nz=4) vs full S2A_pe_3e4 (Nz=20)
-    with h5py.File(L6_H5_DIR / "L6-HOLD-01_Nz4.h5", "r") as fl6:
-        tl6 = fl6["t"][:]
-        rl6 = fl6["r_centers"][:]
-        rfl6 = fl6["r_f_grad_sigma"][:]
-        cml6, csl6, cbl6 = fl6["cmid_hist"][:], fl6["cs_hist"][:], fl6["cbar_hist"][:]
-    rpde_l6 = []
-    for k in range(1, len(tl6)):
-        rf_k = max(float(rfl6[k]), 1e-6)
-        dk = np.abs(cml6[:, k] - csl6[:, k]) / np.maximum(cbl6[:, k], 1e-8)
-        mf = rl6 <= rf_k
-        bad = np.where(dk[mf] > 0.05)[0]
-        rp = float(rl6[mf][-1]) if len(bad) == 0 else (0.0 if bad[0] == 0 else float(rl6[mf][bad[0] - 1]))
-        rpde_l6.append(rp / rf_k)
-
-    ax.plot(t_valid, rpde_over_rf, color=OI["blue"], label=r"Full 2D PDE ($N_r{=}2048$)")
-    ax.plot(tl6[1:], rpde_l6, color=OI["vermilion"], ls="--", label=r"Reduced $N_z^{\mathrm{red}}{=}4$ (holdout)")
+    ax.plot(t_valid, rpde_over_rf, color=OI["blue"], label=r"PDE ($N_r{=}2048$)")
     ax.axhline(0.941, color=OI["green"], ls=":", lw=1.0, label=r"$R_{\mathrm{hist}}/r_f$ at $\tilde{t}{=}50$")
     ax.set_xlim(0.0, 52.0)
     ax.set_ylim(-0.02, 1.02)
     ax.set_xlabel(r"Dimensionless time $\tilde{t}$")
     ax.set_ylabel(r"Homogenised core $R_{\mathrm{PDE}} / r_f$")
-    ax.legend(loc="lower right", frameon=False, fontsize=7.0)
+    ax.legend(loc="lower right", frameon=False, fontsize=6.0)
     despine(ax)
-    panel_label(ax, "(b)", x=-0.22, y=1.07)
+    panel_label(ax, "(b)", x=0.0, y=1.10)
 
     # (c) Local aspect ratio eps_loc in core vs rim at eps_0 = 1.049 (H04)
     df_h04 = pd.read_csv(VER_DIR / "h04_local_scales.csv")
@@ -549,12 +533,13 @@ def fig06_core_rim_and_local_scales() -> None:
     ax.set_xlabel(r"Dimensionless time $\tilde{t}$ ($\epsilon_0{=}1.05$)")
     ax.set_ylabel(r"Local shallow-sheet scales")
     ax.set_ylim(2e-4, 15.0)
-    ax.legend(loc="lower left", frameon=False, fontsize=7.0)
+    ax.legend(loc="center right", bbox_to_anchor=(0.99, 0.43), frameon=False, fontsize=6.0)
     despine(ax)
-    panel_label(ax, "(c)", x=-0.22, y=1.07)
+    panel_label(ax, "(c)", x=0.0, y=1.10)
 
     fig.tight_layout(w_pad=1.25)
     fig.savefig(FIG_DIR / "fig06_core_rim_and_local_scales.pdf")
+    fig.savefig(FIG_DIR / "fig06_core_rim_and_local_scales.svg")
     plt.close(fig)
 
 
