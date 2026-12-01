@@ -1,0 +1,2 @@
+case_id,Pe_perp,Nr,Nz,Re_0,Lambda_d,matched_similarity_BVP,eta_f_BVP_Eshima26,eta_f_from_hmin_late,rel_err_eta_hmin_pct,eta_f_from_rf_late,rel_err_rf_end_pct,core_delta_at_t5,matched_DA_terminal_hmin_error_pct,matched_DA_terminal_rf_error_pct
+S1_pe0_lin,0.001,256,16,20.0,0.1,False,,2.1802,,1.9381,,7.35e-8,0.018,0.051

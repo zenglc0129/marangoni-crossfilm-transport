@@ -28,10 +28,10 @@ The integrity check reads the 42 archived benchmark records and verifies the SHA
 
 The four-case L6 holdout is exploratory. The paired median recovery-time error is 3.82%, compared with 16.01% for L4 and 2.20% for conditional L5. The maximum L6 outer-parcel error is 28.44%.
 
-## Submission tables and figure 6
+## Current Word submission
 
-- [Table 4](data/derived/manuscript_table4.csv) records the submission values alongside the unrounded inputs. The two last-digit display differences are the S14S lens threshold-front prefactor (1.310, raw 1.3094953425) and the S8S bare-bulk plug gradient-front prefactor (3.434, raw 3.4334979080).
-- [Table S7(a)](data/derived/manuscript_table_s7a.csv) reports three matched similarity comparisons and a separate near-zero-Péclet check. The original H01 audit CSV remains a historical record. The submission CSV records the actual Péclet number (0.001), and the same-parameter depth-averaged terminal errors (0.018% for minimum thickness and 0.051% for front radius). Blank BVP entries indicate unmatched configurations.
-- The Figure 6 SVG is the asset embedded in the Word submission. The [plotting code](scripts/plot/build_jfm_figures.py) generates PDF and SVG versions using the high-resolution PDE and history-based estimate in panel (b). Table S4 reports the same-grid L6 comparison.
+- [Figure index](figures/submission/figure_index.csv) identifies the 11 main and six supplementary figures with their current numbering and exact SVG hashes. Legacy plotting filenames retain their original numbering.
+- [Table 4](data/derived/manuscript_table4.csv) retains display values alongside unrounded inputs. [Table S7(a)](data/derived/manuscript_table_s7a.csv) lists the three matched comparisons. The [near-zero-Péclet self-consistency result](data/verification/near_zero_peclet_self_consistency.csv) is retained separately.
+- The [165-state verification](data/verification/shear_full_profile_replay_165states.csv) and [rim concentration profile](data/verification/rim_false_pass_profile.csv) support Figure S6. With SciencePlots installed, run python scripts/plot/build_experiment_simulation_figures.py _reproduced_outputs --profile-only to regenerate it from bundled CSVs. The [replay report](reproduction_reports/Shear_Profile_Replay_and_Planar_Parcel_Audit.md) also documents checks on the planar outer-parcel discrepancy.
 
 Licence terms are pending author confirmation. See `CITATION.cff` for citation metadata.
