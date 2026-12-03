@@ -1,0 +1,1182 @@
+{
+  "provenance_and_integrity": {
+    "zero_leakage_guarantee": "All S8S-S14S thermodynamic parameters were locked strictly from static equilibrium measurements (Varga et al. 2007 Fig. 4b k_a/k_d, SURFPRO CMC/gamma_CMC, Rosen 2012 Table 2-2 Gamma_inf, and metadata_*_conc.csv Wilhelmy plate DeltaSigma_0). ZERO flow trajectory files (vid*_annotated.txt), front prefactors A, or eta_f values were accessed or used.",
+    "references": [
+      "Eshima, J., Auregan, T., Villermaux, E., Deike, L., & Stone, H. A., Phys. Rev. Lett. 137, 144001 (2026)",
+      "Varga, I., Meszaros, R., & Gilanyi, T., J. Phys. Chem. B 111, 7160-7168 (2007)",
+      "Rosen, M. J. & Kunjappu, J. T., Surfactants and Interfacial Phenomena, 4th ed. (Wiley, 2012)",
+      "Chang, C.-H. & Franses, E. I., Colloids Surf. A 100, 1-45 (1995)",
+      "SURFPRO database (S129_SURFPRO.csv / surfpro_literature_main.csv)"
+    ]
+  },
+  "global_constants": {
+    "R_J_mol_K": 8.314462618,
+    "T_K": 298.15,
+    "RT_J_mol": 2478.9570295567,
+    "Sigma_c_mN_m": 72.0,
+    "hi_m": 2.5e-05,
+    "dhi_m": 5e-06,
+    "rd_m": 2.2e-05,
+    "n_ionic": 2.0,
+    "Gamma_inf_mol_m2": 3.2e-06,
+    "Gamma_inf_bounds_mol_m2": [
+      2.5e-06,
+      4e-06
+    ],
+    "A_F_locked": 1.7869180205946997,
+    "A_F_bounds": [
+      1.0,
+      2.5
+    ],
+    "E_s_locked": 0.22035173596059557,
+    "E_s_bounds": [
+      0.1721497937192153,
+      0.2754396699507445
+    ],
+    "static_wilhelmy_fit_diagnostics": {
+      "n_static_points": 21,
+      "Frumkin_RMSE_mN_m": 1.2223351579011021,
+      "Frumkin_R2": 0.8329362251358188,
+      "Langmuir_AF0_RMSE_mN_m": 2.209884816235332,
+      "Langmuir_AF0_R2": 0.45393925269951496
+    }
+  },
+  "surfactants": {
+    "S8S": {
+      "n_carbon": 8,
+      "smiles": "CCCCCCCCOS(=O)(=O)[O-].[Na+]",
+      "ka_by_kd_m": {
+        "value": 7e-08,
+        "bounds": [
+          4.9e-08,
+          9.100000000000001e-08
+        ],
+        "rel_uncertainty": 0.3,
+        "source": "Eshima et al. PRL 2026 Table I / Varga et al., J. Phys. Chem. B 111, 7160 (2007) Fig. 4b"
+      },
+      "Gamma_inf_mol_m2": {
+        "value": 3.2e-06,
+        "bounds": [
+          2.5e-06,
+          4e-06
+        ],
+        "source": "Rosen, Surfactants and Interfacial Phenomena (4th ed., 2012) Table 2-2 & Varga et al. (2007)"
+      },
+      "K_L_m3_mol": {
+        "value": 0.021875000000000002,
+        "bounds": [
+          0.01225,
+          0.0364
+        ],
+        "note": "K_L = (k_a/k_d) / Gamma_inf"
+      },
+      "CMC_mol_m3": {
+        "value": 140.0,
+        "bounds": [
+          126.0,
+          154.0
+        ],
+        "CMC_M": 0.14,
+        "source": "SURFPRO literature (10.1021/ci600462d)"
+      },
+      "gamma_CMC_mN_m": {
+        "value": 39.18138777728234,
+        "is_experimental_lit": false,
+        "eos_predicted_mN_m": 39.18138777728234,
+        "surfpro_ml_imputed_mN_m": 34.4719848632813,
+        "surfpro_ml_std_mN_m": 2.73644490924821,
+        "bounds": [
+          31.4719848632813,
+          42.18138777728234
+        ],
+        "source": "Static Frumkin EOS prediction (no direct experimental AW_ST_CMC in SURFPRO; SURFPRO ML-imputed = 34.47 +/- 2.74 mN/m)"
+      },
+      "Pi_CMC_mN_m": 32.81861222271766,
+      "A_F": {
+        "value": 1.7869180205946997,
+        "bounds": [
+          1.0,
+          2.5
+        ],
+        "note": "Global homologous Frumkin interaction locked solely to 21 static Wilhelmy DeltaSigma_0 points"
+      },
+      "La_CMC": 3.0625000000000004,
+      "theta_CMC_Frumkin": 0.94289764462391,
+      "E_s": 0.22035173596059557
+    },
+    "S9S": {
+      "n_carbon": 9,
+      "smiles": "CCCCCCCCCOS(=O)(=O)[O-].[Na+]",
+      "ka_by_kd_m": {
+        "value": 1.5e-07,
+        "bounds": [
+          1.0499999999999999e-07,
+          1.9499999999999999e-07
+        ],
+        "rel_uncertainty": 0.3,
+        "source": "Eshima et al. PRL 2026 Table I / Varga et al., J. Phys. Chem. B 111, 7160 (2007) Fig. 4b"
+      },
+      "Gamma_inf_mol_m2": {
+        "value": 3.2e-06,
+        "bounds": [
+          2.5e-06,
+          4e-06
+        ],
+        "source": "Rosen, Surfactants and Interfacial Phenomena (4th ed., 2012) Table 2-2 & Varga et al. (2007)"
+      },
+      "K_L_m3_mol": {
+        "value": 0.046875,
+        "bounds": [
+          0.02625,
+          0.07799999999999999
+        ],
+        "note": "K_L = (k_a/k_d) / Gamma_inf"
+      },
+      "CMC_mol_m3": {
+        "value": 59.98,
+        "bounds": [
+          53.982,
+          65.97800000000001
+        ],
+        "CMC_M": 0.05998,
+        "source": "SURFPRO literature (10.1021/ci600462d)"
+      },
+      "gamma_CMC_mN_m": {
+        "value": 40.45671951010786,
+        "is_experimental_lit": false,
+        "eos_predicted_mN_m": 40.45671951010786,
+        "surfpro_ml_imputed_mN_m": 36.087100982666,
+        "surfpro_ml_std_mN_m": 1.87330671891175,
+        "bounds": [
+          33.087100982666,
+          43.45671951010786
+        ],
+        "source": "Static Frumkin EOS prediction (no direct experimental AW_ST_CMC in SURFPRO; SURFPRO ML-imputed = 36.09 +/- 1.87 mN/m)"
+      },
+      "Pi_CMC_mN_m": 31.543280489892137,
+      "A_F": {
+        "value": 1.7869180205946997,
+        "bounds": [
+          1.0,
+          2.5
+        ],
+        "note": "Global homologous Frumkin interaction locked solely to 21 static Wilhelmy DeltaSigma_0 points"
+      },
+      "La_CMC": 2.8115625,
+      "theta_CMC_Frumkin": 0.9375605608236941,
+      "E_s": 0.22035173596059557
+    },
+    "S10S": {
+      "n_carbon": 10,
+      "smiles": "CCCCCCCCCCOS(=O)(=O)[O-].[Na+]",
+      "ka_by_kd_m": {
+        "value": 3e-07,
+        "bounds": [
+          2.0999999999999997e-07,
+          3.8999999999999997e-07
+        ],
+        "rel_uncertainty": 0.3,
+        "source": "Eshima et al. PRL 2026 Table I / Varga et al., J. Phys. Chem. B 111, 7160 (2007) Fig. 4b"
+      },
+      "Gamma_inf_mol_m2": {
+        "value": 3.2e-06,
+        "bounds": [
+          2.5e-06,
+          4e-06
+        ],
+        "source": "Rosen, Surfactants and Interfacial Phenomena (4th ed., 2012) Table 2-2 & Varga et al. (2007)"
+      },
+      "K_L_m3_mol": {
+        "value": 0.09375,
+        "bounds": [
+          0.0525,
+          0.15599999999999997
+        ],
+        "note": "K_L = (k_a/k_d) / Gamma_inf"
+      },
+      "CMC_mol_m3": {
+        "value": 33.04,
+        "bounds": [
+          29.736,
+          36.344
+        ],
+        "CMC_M": 0.03304,
+        "source": "SURFPRO literature (10.1021/ci600462d)"
+      },
+      "gamma_CMC_mN_m": {
+        "value": 39.01133224502552,
+        "is_experimental_lit": false,
+        "eos_predicted_mN_m": 39.01133224502552,
+        "surfpro_ml_imputed_mN_m": 37.7434310913086,
+        "surfpro_ml_std_mN_m": 1.36453072399352,
+        "bounds": [
+          34.7434310913086,
+          42.01133224502552
+        ],
+        "source": "Static Frumkin EOS prediction (no direct experimental AW_ST_CMC in SURFPRO; SURFPRO ML-imputed = 37.74 +/- 1.36 mN/m)"
+      },
+      "Pi_CMC_mN_m": 32.98866775497448,
+      "A_F": {
+        "value": 1.7869180205946997,
+        "bounds": [
+          1.0,
+          2.5
+        ],
+        "note": "Global homologous Frumkin interaction locked solely to 21 static Wilhelmy DeltaSigma_0 points"
+      },
+      "La_CMC": 3.0975,
+      "theta_CMC_Frumkin": 0.9435704677701042,
+      "E_s": 0.22035173596059557
+    },
+    "S11S": {
+      "n_carbon": 11,
+      "smiles": "CCCCCCCCCCCOS(=O)(=O)[O-].[Na+]",
+      "ka_by_kd_m": {
+        "value": 5e-07,
+        "bounds": [
+          3.5e-07,
+          6.5e-07
+        ],
+        "rel_uncertainty": 0.3,
+        "source": "Eshima et al. PRL 2026 Table I / Varga et al., J. Phys. Chem. B 111, 7160 (2007) Fig. 4b"
+      },
+      "Gamma_inf_mol_m2": {
+        "value": 3.2e-06,
+        "bounds": [
+          2.5e-06,
+          4e-06
+        ],
+        "source": "Rosen, Surfactants and Interfacial Phenomena (4th ed., 2012) Table 2-2 & Varga et al. (2007)"
+      },
+      "K_L_m3_mol": {
+        "value": 0.15625,
+        "bounds": [
+          0.0875,
+          0.26
+        ],
+        "note": "K_L = (k_a/k_d) / Gamma_inf"
+      },
+      "CMC_mol_m3": {
+        "value": 16.48,
+        "bounds": [
+          14.832,
+          18.128000000000004
+        ],
+        "CMC_M": 0.01648,
+        "source": "SURFPRO literature (10.1021/ci600462d)"
+      },
+      "gamma_CMC_mN_m": {
+        "value": 41.75993185647306,
+        "is_experimental_lit": false,
+        "eos_predicted_mN_m": 41.75993185647306,
+        "surfpro_ml_imputed_mN_m": 38.8535232543945,
+        "surfpro_ml_std_mN_m": 1.11127988542174,
+        "bounds": [
+          35.8535232543945,
+          44.75993185647306
+        ],
+        "source": "Static Frumkin EOS prediction (no direct experimental AW_ST_CMC in SURFPRO; SURFPRO ML-imputed = 38.85 +/- 1.11 mN/m)"
+      },
+      "Pi_CMC_mN_m": 30.24006814352694,
+      "A_F": {
+        "value": 1.7869180205946997,
+        "bounds": [
+          1.0,
+          2.5
+        ],
+        "note": "Global homologous Frumkin interaction locked solely to 21 static Wilhelmy DeltaSigma_0 points"
+      },
+      "La_CMC": 2.575,
+      "theta_CMC_Frumkin": 0.9315288896252171,
+      "E_s": 0.22035173596059557
+    },
+    "S12S": {
+      "n_carbon": 12,
+      "smiles": "CCCCCCCCCCCCOS(=O)(=O)[O-].[Na+]",
+      "ka_by_kd_m": {
+        "value": 1e-06,
+        "bounds": [
+          7e-07,
+          1.3e-06
+        ],
+        "rel_uncertainty": 0.3,
+        "source": "Eshima et al. PRL 2026 Table I / Varga et al., J. Phys. Chem. B 111, 7160 (2007) Fig. 4b"
+      },
+      "Gamma_inf_mol_m2": {
+        "value": 3.2e-06,
+        "bounds": [
+          2.5e-06,
+          4e-06
+        ],
+        "source": "Rosen, Surfactants and Interfacial Phenomena (4th ed., 2012) Table 2-2 & Varga et al. (2007)"
+      },
+      "K_L_m3_mol": {
+        "value": 0.3125,
+        "bounds": [
+          0.175,
+          0.52
+        ],
+        "note": "K_L = (k_a/k_d) / Gamma_inf"
+      },
+      "CMC_mol_m3": {
+        "value": 8.1,
+        "bounds": [
+          7.29,
+          8.91
+        ],
+        "CMC_M": 0.0081,
+        "source": "SURFPRO literature (['10.1016/0021-9797(76)90178-8', '10.1021/acs.jpcb.1c05264', '10.1021/ci600462d', '10.1021/acs.jpcb.1c05264', '10.1021/ci600462d'])"
+      },
+      "gamma_CMC_mN_m": {
+        "value": 39.5,
+        "is_experimental_lit": true,
+        "eos_predicted_mN_m": 42.01302036926597,
+        "surfpro_ml_imputed_mN_m": 39.5,
+        "surfpro_ml_std_mN_m": 0.0,
+        "bounds": [
+          37.5,
+          41.5
+        ],
+        "source": "SURFPRO literature (https://www.ajer.org/papers/Vol-9-issue-8/M0908118126.pdf)"
+      },
+      "Pi_CMC_mN_m": 32.5,
+      "A_F": {
+        "value": 1.7869180205946997,
+        "bounds": [
+          1.0,
+          2.5
+        ],
+        "note": "Global homologous Frumkin interaction locked solely to 21 static Wilhelmy DeltaSigma_0 points"
+      },
+      "La_CMC": 2.53125,
+      "theta_CMC_Frumkin": 0.93028359114471,
+      "E_s": 0.22035173596059557
+    },
+    "S13S": {
+      "n_carbon": 13,
+      "smiles": "CCCCCCCCCCCCCOS(=O)(=O)[O-].[Na+]",
+      "ka_by_kd_m": {
+        "value": 2e-06,
+        "bounds": [
+          1.4e-06,
+          2.6e-06
+        ],
+        "rel_uncertainty": 0.3,
+        "source": "Eshima et al. PRL 2026 Table I / Varga et al., J. Phys. Chem. B 111, 7160 (2007) Fig. 4b"
+      },
+      "Gamma_inf_mol_m2": {
+        "value": 3.2e-06,
+        "bounds": [
+          2.5e-06,
+          4e-06
+        ],
+        "source": "Rosen, Surfactants and Interfacial Phenomena (4th ed., 2012) Table 2-2 & Varga et al. (2007)"
+      },
+      "K_L_m3_mol": {
+        "value": 0.625,
+        "bounds": [
+          0.35,
+          1.04
+        ],
+        "note": "K_L = (k_a/k_d) / Gamma_inf"
+      },
+      "CMC_mol_m3": {
+        "value": 4.295,
+        "bounds": [
+          3.8655,
+          4.7245
+        ],
+        "CMC_M": 0.004295,
+        "source": "SURFPRO literature (10.1021/ci600462d)"
+      },
+      "gamma_CMC_mN_m": {
+        "value": 41.14417557856355,
+        "is_experimental_lit": false,
+        "eos_predicted_mN_m": 41.14417557856355,
+        "surfpro_ml_imputed_mN_m": 39.6219635009766,
+        "surfpro_ml_std_mN_m": 0.975241516221171,
+        "bounds": [
+          36.6219635009766,
+          44.14417557856355
+        ],
+        "source": "Static Frumkin EOS prediction (no direct experimental AW_ST_CMC in SURFPRO; SURFPRO ML-imputed = 39.62 +/- 0.98 mN/m)"
+      },
+      "Pi_CMC_mN_m": 30.85582442143645,
+      "A_F": {
+        "value": 1.7869180205946997,
+        "bounds": [
+          1.0,
+          2.5
+        ],
+        "note": "Global homologous Frumkin interaction locked solely to 21 static Wilhelmy DeltaSigma_0 points"
+      },
+      "La_CMC": 2.684375,
+      "theta_CMC_Frumkin": 0.9344560909960945,
+      "E_s": 0.22035173596059557
+    },
+    "S14S": {
+      "n_carbon": 14,
+      "smiles": "CCCCCCCCCCCCCCOS(=O)(=O)[O-].[Na+]",
+      "ka_by_kd_m": {
+        "value": 3.5e-06,
+        "bounds": [
+          2.45e-06,
+          4.5500000000000005e-06
+        ],
+        "rel_uncertainty": 0.3,
+        "source": "Eshima et al. PRL 2026 Table I / Varga et al., J. Phys. Chem. B 111, 7160 (2007) Fig. 4b"
+      },
+      "Gamma_inf_mol_m2": {
+        "value": 3.2e-06,
+        "bounds": [
+          2.5e-06,
+          4e-06
+        ],
+        "source": "Rosen, Surfactants and Interfacial Phenomena (4th ed., 2012) Table 2-2 & Varga et al. (2007)"
+      },
+      "K_L_m3_mol": {
+        "value": 1.09375,
+        "bounds": [
+          0.6124999999999999,
+          1.82
+        ],
+        "note": "K_L = (k_a/k_d) / Gamma_inf"
+      },
+      "CMC_mol_m3": {
+        "value": 2.1,
+        "bounds": [
+          1.8900000000000001,
+          2.3100000000000005
+        ],
+        "CMC_M": 0.0021,
+        "source": "SURFPRO literature (10.1002/9781118228920)"
+      },
+      "gamma_CMC_mN_m": {
+        "value": 34.8,
+        "is_experimental_lit": true,
+        "eos_predicted_mN_m": 43.441389084010154,
+        "surfpro_ml_imputed_mN_m": 34.8,
+        "surfpro_ml_std_mN_m": 0.0,
+        "bounds": [
+          32.8,
+          36.8
+        ],
+        "source": "SURFPRO literature (10.1002/9781118228920)"
+      },
+      "Pi_CMC_mN_m": 37.2,
+      "A_F": {
+        "value": 1.7869180205946997,
+        "bounds": [
+          1.0,
+          2.5
+        ],
+        "note": "Global homologous Frumkin interaction locked solely to 21 static Wilhelmy DeltaSigma_0 points"
+      },
+      "La_CMC": 2.296875,
+      "theta_CMC_Frumkin": 0.9227595307385413,
+      "E_s": 0.22035173596059557
+    }
+  },
+  "cases_21": [
+    {
+      "conc_level": "Half_conc",
+      "surfactant": "S8S",
+      "n_carbon": 8,
+      "c0_mol_m3": 6.3,
+      "c0_over_CMC": 0.045,
+      "measured_sigma_mN_m": 69.0,
+      "DeltaSigma_0_meas_mN_m": 3.0,
+      "DeltaSigma_0_Frumkin_mN_m": 2.3094942068055904,
+      "DeltaSigma_0_Langmuir_mN_m": 2.0483333882421673,
+      "static_residual_Frumkin_mN_m": -0.6905057931944096,
+      "Lambda_d": 0.0028,
+      "Lambda_d_bounds": [
+        0.0016333333333333334,
+        0.00455
+      ],
+      "La": 0.1378125,
+      "La_bounds": [
+        0.07717500000000001,
+        0.22932
+      ],
+      "theta_0_Frumkin": 0.15347298263200618,
+      "theta_0_Langmuir": 0.12112057127162869,
+      "C_monolayer_capacity": 24.609375000000004,
+      "C_bounds": [
+        15.75,
+        37.8
+      ],
+      "DeltaSigma_eff_lin_mN_m": 535.7142857142857,
+      "DeltaSigma_eff_lin_over_Sigma_c": 7.44047619047619,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Half_conc",
+      "surfactant": "S9S",
+      "n_carbon": 9,
+      "c0_mol_m3": 3.0,
+      "c0_over_CMC": 0.050016672224074694,
+      "measured_sigma_mN_m": 69.0,
+      "DeltaSigma_0_meas_mN_m": 3.0,
+      "DeltaSigma_0_Frumkin_mN_m": 2.3592379362384763,
+      "DeltaSigma_0_Langmuir_mN_m": 2.0875016772084045,
+      "static_residual_Frumkin_mN_m": -0.6407620637615237,
+      "Lambda_d": 0.005999999999999999,
+      "Lambda_d_bounds": [
+        0.0034999999999999996,
+        0.009749999999999998
+      ],
+      "La": 0.140625,
+      "La_bounds": [
+        0.07875,
+        0.23399999999999996
+      ],
+      "theta_0_Frumkin": 0.15693219775451125,
+      "theta_0_Langmuir": 0.1232876712328767,
+      "C_monolayer_capacity": 11.718750000000002,
+      "C_bounds": [
+        7.500000000000002,
+        18.0
+      ],
+      "DeltaSigma_eff_lin_mN_m": 250.00000000000003,
+      "DeltaSigma_eff_lin_over_Sigma_c": 3.4722222222222228,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Half_conc",
+      "surfactant": "S10S",
+      "n_carbon": 10,
+      "c0_mol_m3": 1.3,
+      "c0_over_CMC": 0.03934624697336562,
+      "measured_sigma_mN_m": 69.0,
+      "DeltaSigma_0_meas_mN_m": 3.0,
+      "DeltaSigma_0_Frumkin_mN_m": 2.0295820343013333,
+      "DeltaSigma_0_Langmuir_mN_m": 1.82453446930469,
+      "static_residual_Frumkin_mN_m": -0.9704179656986667,
+      "Lambda_d": 0.011999999999999999,
+      "Lambda_d_bounds": [
+        0.006999999999999999,
+        0.019499999999999997
+      ],
+      "La": 0.12187500000000001,
+      "La_bounds": [
+        0.06825,
+        0.20279999999999998
+      ],
+      "theta_0_Frumkin": 0.13410732542090084,
+      "theta_0_Langmuir": 0.10863509749303622,
+      "C_monolayer_capacity": 5.078125000000001,
+      "C_bounds": [
+        3.2500000000000004,
+        7.799999999999999
+      ],
+      "DeltaSigma_eff_lin_mN_m": 125.00000000000001,
+      "DeltaSigma_eff_lin_over_Sigma_c": 1.7361111111111114,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Half_conc",
+      "surfactant": "S11S",
+      "n_carbon": 11,
+      "c0_mol_m3": 0.73,
+      "c0_over_CMC": 0.04429611650485437,
+      "measured_sigma_mN_m": 69.0,
+      "DeltaSigma_0_meas_mN_m": 3.0,
+      "DeltaSigma_0_Frumkin_mN_m": 1.8935990513802807,
+      "DeltaSigma_0_Langmuir_mN_m": 1.713665220154844,
+      "static_residual_Frumkin_mN_m": -1.1064009486197193,
+      "Lambda_d": 0.019999999999999997,
+      "Lambda_d_bounds": [
+        0.011666666666666665,
+        0.0325
+      ],
+      "La": 0.1140625,
+      "La_bounds": [
+        0.063875,
+        0.1898
+      ],
+      "theta_0_Frumkin": 0.12476453131784164,
+      "theta_0_Langmuir": 0.10238429172510519,
+      "C_monolayer_capacity": 2.8515625,
+      "C_bounds": [
+        1.8250000000000002,
+        4.38
+      ],
+      "DeltaSigma_eff_lin_mN_m": 75.00000000000001,
+      "DeltaSigma_eff_lin_over_Sigma_c": 1.041666666666667,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Half_conc",
+      "surfactant": "S12S",
+      "n_carbon": 12,
+      "c0_mol_m3": 0.43,
+      "c0_over_CMC": 0.05308641975308642,
+      "measured_sigma_mN_m": 69.0,
+      "DeltaSigma_0_meas_mN_m": 3.0,
+      "DeltaSigma_0_Frumkin_mN_m": 2.248837458554933,
+      "DeltaSigma_0_Langmuir_mN_m": 2.0003293425747994,
+      "static_residual_Frumkin_mN_m": -0.7511625414450669,
+      "Lambda_d": 0.039999999999999994,
+      "Lambda_d_bounds": [
+        0.02333333333333333,
+        0.065
+      ],
+      "La": 0.134375,
+      "La_bounds": [
+        0.07525,
+        0.2236
+      ],
+      "theta_0_Frumkin": 0.149261857842068,
+      "theta_0_Langmuir": 0.1184573002754821,
+      "C_monolayer_capacity": 1.6796875000000002,
+      "C_bounds": [
+        1.0750000000000002,
+        2.5799999999999996
+      ],
+      "DeltaSigma_eff_lin_mN_m": 37.50000000000001,
+      "DeltaSigma_eff_lin_over_Sigma_c": 0.5208333333333335,
+      "exceeds_Sigma_c_72": false
+    },
+    {
+      "conc_level": "Half_conc",
+      "surfactant": "S13S",
+      "n_carbon": 13,
+      "c0_mol_m3": 0.22,
+      "c0_over_CMC": 0.05122235157159488,
+      "measured_sigma_mN_m": 69.0,
+      "DeltaSigma_0_meas_mN_m": 3.0,
+      "DeltaSigma_0_Frumkin_mN_m": 2.3039735359759344,
+      "DeltaSigma_0_Langmuir_mN_m": 2.0439753810758656,
+      "static_residual_Frumkin_mN_m": -0.6960264640240656,
+      "Lambda_d": 0.07999999999999999,
+      "Lambda_d_bounds": [
+        0.04666666666666666,
+        0.13
+      ],
+      "La": 0.1375,
+      "La_bounds": [
+        0.077,
+        0.2288
+      ],
+      "theta_0_Frumkin": 0.15308938672962358,
+      "theta_0_Langmuir": 0.1208791208791209,
+      "C_monolayer_capacity": 0.8593750000000001,
+      "C_bounds": [
+        0.55,
+        1.32
+      ],
+      "DeltaSigma_eff_lin_mN_m": 18.750000000000004,
+      "DeltaSigma_eff_lin_over_Sigma_c": 0.26041666666666674,
+      "exceeds_Sigma_c_72": false
+    },
+    {
+      "conc_level": "Half_conc",
+      "surfactant": "S14S",
+      "n_carbon": 14,
+      "c0_mol_m3": 0.15,
+      "c0_over_CMC": 0.07142857142857142,
+      "measured_sigma_mN_m": 69.0,
+      "DeltaSigma_0_meas_mN_m": 3.0,
+      "DeltaSigma_0_Frumkin_mN_m": 2.777771405375227,
+      "DeltaSigma_0_Langmuir_mN_m": 2.410197377807309,
+      "static_residual_Frumkin_mN_m": -0.22222859462477285,
+      "Lambda_d": 0.13999999999999999,
+      "Lambda_d_bounds": [
+        0.08166666666666667,
+        0.2275
+      ],
+      "La": 0.1640625,
+      "La_bounds": [
+        0.09187499999999998,
+        0.273
+      ],
+      "theta_0_Frumkin": 0.18622277155062586,
+      "theta_0_Langmuir": 0.14093959731543623,
+      "C_monolayer_capacity": 0.5859375,
+      "C_bounds": [
+        0.375,
+        0.8999999999999999
+      ],
+      "DeltaSigma_eff_lin_mN_m": 10.714285714285715,
+      "DeltaSigma_eff_lin_over_Sigma_c": 0.14880952380952384,
+      "exceeds_Sigma_c_72": false
+    },
+    {
+      "conc_level": "Base_conc",
+      "surfactant": "S8S",
+      "n_carbon": 8,
+      "c0_mol_m3": 13.0,
+      "c0_over_CMC": 0.09285714285714286,
+      "measured_sigma_mN_m": 66.0,
+      "DeltaSigma_0_meas_mN_m": 6.0,
+      "DeltaSigma_0_Frumkin_mN_m": 5.026390756652911,
+      "DeltaSigma_0_Langmuir_mN_m": 3.970650085473415,
+      "static_residual_Frumkin_mN_m": -0.9736092433470889,
+      "Lambda_d": 0.0028,
+      "Lambda_d_bounds": [
+        0.0016333333333333334,
+        0.00455
+      ],
+      "La": 0.28437500000000004,
+      "La_bounds": [
+        0.15925,
+        0.4732
+      ],
+      "theta_0_Frumkin": 0.3450439866934896,
+      "theta_0_Langmuir": 0.22141119221411196,
+      "C_monolayer_capacity": 50.78125000000001,
+      "C_bounds": [
+        32.50000000000001,
+        77.99999999999999
+      ],
+      "DeltaSigma_eff_lin_mN_m": 1071.4285714285713,
+      "DeltaSigma_eff_lin_over_Sigma_c": 14.88095238095238,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Base_conc",
+      "surfactant": "S9S",
+      "n_carbon": 9,
+      "c0_mol_m3": 6.0,
+      "c0_over_CMC": 0.10003334444814939,
+      "measured_sigma_mN_m": 67.0,
+      "DeltaSigma_0_meas_mN_m": 5.0,
+      "DeltaSigma_0_Frumkin_mN_m": 4.96626732375941,
+      "DeltaSigma_0_Langmuir_mN_m": 3.9320012844136194,
+      "static_residual_Frumkin_mN_m": -0.03373267624059029,
+      "Lambda_d": 0.005999999999999999,
+      "Lambda_d_bounds": [
+        0.0034999999999999996,
+        0.009749999999999998
+      ],
+      "La": 0.28125,
+      "La_bounds": [
+        0.1575,
+        0.4679999999999999
+      ],
+      "theta_0_Frumkin": 0.3408756424832584,
+      "theta_0_Langmuir": 0.21951219512195122,
+      "C_monolayer_capacity": 23.437500000000004,
+      "C_bounds": [
+        15.000000000000004,
+        36.0
+      ],
+      "DeltaSigma_eff_lin_mN_m": 416.66666666666674,
+      "DeltaSigma_eff_lin_over_Sigma_c": 5.787037037037038,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Base_conc",
+      "surfactant": "S10S",
+      "n_carbon": 10,
+      "c0_mol_m3": 2.6,
+      "c0_over_CMC": 0.07869249394673124,
+      "measured_sigma_mN_m": 68.0,
+      "DeltaSigma_0_meas_mN_m": 4.0,
+      "DeltaSigma_0_Frumkin_mN_m": 4.25071234419155,
+      "DeltaSigma_0_Langmuir_mN_m": 3.4607193557835814,
+      "static_residual_Frumkin_mN_m": 0.25071234419155,
+      "Lambda_d": 0.011999999999999999,
+      "Lambda_d_bounds": [
+        0.006999999999999999,
+        0.019499999999999997
+      ],
+      "La": 0.24375000000000002,
+      "La_bounds": [
+        0.1365,
+        0.40559999999999996
+      ],
+      "theta_0_Frumkin": 0.29064504382436224,
+      "theta_0_Langmuir": 0.19597989949748748,
+      "C_monolayer_capacity": 10.156250000000002,
+      "C_bounds": [
+        6.500000000000001,
+        15.599999999999998
+      ],
+      "DeltaSigma_eff_lin_mN_m": 166.66666666666669,
+      "DeltaSigma_eff_lin_over_Sigma_c": 2.314814814814815,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Base_conc",
+      "surfactant": "S11S",
+      "n_carbon": 11,
+      "c0_mol_m3": 1.5,
+      "c0_over_CMC": 0.09101941747572816,
+      "measured_sigma_mN_m": 67.0,
+      "DeltaSigma_0_meas_mN_m": 5.0,
+      "DeltaSigma_0_Frumkin_mN_m": 4.073787434155157,
+      "DeltaSigma_0_Langmuir_mN_m": 3.340678493156146,
+      "static_residual_Frumkin_mN_m": -0.9262125658448426,
+      "Lambda_d": 0.019999999999999997,
+      "Lambda_d_bounds": [
+        0.011666666666666665,
+        0.0325
+      ],
+      "La": 0.234375,
+      "La_bounds": [
+        0.13124999999999998,
+        0.39
+      ],
+      "theta_0_Frumkin": 0.2781046595562322,
+      "theta_0_Langmuir": 0.189873417721519,
+      "C_monolayer_capacity": 5.859375000000001,
+      "C_bounds": [
+        3.750000000000001,
+        9.0
+      ],
+      "DeltaSigma_eff_lin_mN_m": 125.00000000000001,
+      "DeltaSigma_eff_lin_over_Sigma_c": 1.7361111111111114,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Base_conc",
+      "surfactant": "S12S",
+      "n_carbon": 12,
+      "c0_mol_m3": 0.84,
+      "c0_over_CMC": 0.1037037037037037,
+      "measured_sigma_mN_m": 66.0,
+      "DeltaSigma_0_meas_mN_m": 6.0,
+      "DeltaSigma_0_Frumkin_mN_m": 4.607028737440111,
+      "DeltaSigma_0_Langmuir_mN_m": 3.698110193571086,
+      "static_residual_Frumkin_mN_m": -1.3929712625598887,
+      "Lambda_d": 0.039999999999999994,
+      "Lambda_d_bounds": [
+        0.02333333333333333,
+        0.065
+      ],
+      "La": 0.2625,
+      "La_bounds": [
+        0.147,
+        0.4368
+      ],
+      "theta_0_Frumkin": 0.31578088349798683,
+      "theta_0_Langmuir": 0.20792079207920794,
+      "C_monolayer_capacity": 3.28125,
+      "C_bounds": [
+        2.1000000000000005,
+        5.039999999999999
+      ],
+      "DeltaSigma_eff_lin_mN_m": 75.00000000000001,
+      "DeltaSigma_eff_lin_over_Sigma_c": 1.041666666666667,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Base_conc",
+      "surfactant": "S13S",
+      "n_carbon": 13,
+      "c0_mol_m3": 0.44,
+      "c0_over_CMC": 0.10244470314318976,
+      "measured_sigma_mN_m": 68.0,
+      "DeltaSigma_0_meas_mN_m": 4.0,
+      "DeltaSigma_0_Frumkin_mN_m": 4.846225672715525,
+      "DeltaSigma_0_Langmuir_mN_m": 3.8544200785290403,
+      "static_residual_Frumkin_mN_m": 0.8462256727155246,
+      "Lambda_d": 0.07999999999999999,
+      "Lambda_d_bounds": [
+        0.04666666666666666,
+        0.13
+      ],
+      "La": 0.275,
+      "La_bounds": [
+        0.154,
+        0.4576
+      ],
+      "theta_0_Frumkin": 0.3325241262410145,
+      "theta_0_Langmuir": 0.21568627450980396,
+      "C_monolayer_capacity": 1.7187500000000002,
+      "C_bounds": [
+        1.1,
+        2.64
+      ],
+      "DeltaSigma_eff_lin_mN_m": 25.000000000000004,
+      "DeltaSigma_eff_lin_over_Sigma_c": 0.34722222222222227,
+      "exceeds_Sigma_c_72": false
+    },
+    {
+      "conc_level": "Base_conc",
+      "surfactant": "S14S",
+      "n_carbon": 14,
+      "c0_mol_m3": 0.29,
+      "c0_over_CMC": 0.13809523809523808,
+      "measured_sigma_mN_m": 67.0,
+      "DeltaSigma_0_meas_mN_m": 5.0,
+      "DeltaSigma_0_Frumkin_mN_m": 5.661134108460109,
+      "DeltaSigma_0_Langmuir_mN_m": 4.37087770496613,
+      "static_residual_Frumkin_mN_m": 0.661134108460109,
+      "Lambda_d": 0.13999999999999999,
+      "Lambda_d_bounds": [
+        0.08166666666666667,
+        0.2275
+      ],
+      "La": 0.31718749999999996,
+      "La_bounds": [
+        0.17762499999999998,
+        0.5277999999999999
+      ],
+      "theta_0_Frumkin": 0.38832550384555836,
+      "theta_0_Langmuir": 0.24080664294187423,
+      "C_monolayer_capacity": 1.1328125,
+      "C_bounds": [
+        0.7250000000000001,
+        1.7399999999999998
+      ],
+      "DeltaSigma_eff_lin_mN_m": 17.857142857142858,
+      "DeltaSigma_eff_lin_over_Sigma_c": 0.24801587301587302,
+      "exceeds_Sigma_c_72": false
+    },
+    {
+      "conc_level": "Double_conc",
+      "surfactant": "S8S",
+      "n_carbon": 8,
+      "c0_mol_m3": 25.0,
+      "c0_over_CMC": 0.17857142857142858,
+      "measured_sigma_mN_m": 62.0,
+      "DeltaSigma_0_meas_mN_m": 10.0,
+      "DeltaSigma_0_Frumkin_mN_m": 10.048501865780885,
+      "DeltaSigma_0_Langmuir_mN_m": 6.921038077105728,
+      "static_residual_Frumkin_mN_m": 0.04850186578088511,
+      "Lambda_d": 0.0028,
+      "Lambda_d_bounds": [
+        0.0016333333333333334,
+        0.00455
+      ],
+      "La": 0.546875,
+      "La_bounds": [
+        0.30625,
+        0.91
+      ],
+      "theta_0_Frumkin": 0.6259923863370913,
+      "theta_0_Langmuir": 0.35353535353535354,
+      "C_monolayer_capacity": 97.65625,
+      "C_bounds": [
+        62.50000000000001,
+        150.0
+      ],
+      "DeltaSigma_eff_lin_mN_m": 1785.7142857142858,
+      "DeltaSigma_eff_lin_over_Sigma_c": 24.801587301587304,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Double_conc",
+      "surfactant": "S9S",
+      "n_carbon": 9,
+      "c0_mol_m3": 12.0,
+      "c0_over_CMC": 0.20006668889629878,
+      "measured_sigma_mN_m": 62.0,
+      "DeltaSigma_0_meas_mN_m": 10.0,
+      "DeltaSigma_0_Frumkin_mN_m": 10.330799098671232,
+      "DeltaSigma_0_Langmuir_mN_m": 7.080489921671762,
+      "static_residual_Frumkin_mN_m": 0.3307990986712319,
+      "Lambda_d": 0.005999999999999999,
+      "Lambda_d_bounds": [
+        0.0034999999999999996,
+        0.009749999999999998
+      ],
+      "La": 0.5625,
+      "La_bounds": [
+        0.315,
+        0.9359999999999998
+      ],
+      "theta_0_Frumkin": 0.6372110910061285,
+      "theta_0_Langmuir": 0.36,
+      "C_monolayer_capacity": 46.87500000000001,
+      "C_bounds": [
+        30.000000000000007,
+        72.0
+      ],
+      "DeltaSigma_eff_lin_mN_m": 833.3333333333335,
+      "DeltaSigma_eff_lin_over_Sigma_c": 11.574074074074076,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Double_conc",
+      "surfactant": "S10S",
+      "n_carbon": 10,
+      "c0_mol_m3": 5.1,
+      "c0_over_CMC": 0.15435835351089588,
+      "measured_sigma_mN_m": 64.0,
+      "DeltaSigma_0_meas_mN_m": 8.0,
+      "DeltaSigma_0_Frumkin_mN_m": 8.773631063360543,
+      "DeltaSigma_0_Langmuir_mN_m": 6.199762737599078,
+      "static_residual_Frumkin_mN_m": 0.7736310633605434,
+      "Lambda_d": 0.011999999999999999,
+      "Lambda_d_bounds": [
+        0.006999999999999999,
+        0.019499999999999997
+      ],
+      "La": 0.47812499999999997,
+      "La_bounds": [
+        0.26775,
+        0.7955999999999998
+      ],
+      "theta_0_Frumkin": 0.5694804872137941,
+      "theta_0_Langmuir": 0.32346723044397463,
+      "C_monolayer_capacity": 19.921875000000004,
+      "C_bounds": [
+        12.75,
+        30.599999999999998
+      ],
+      "DeltaSigma_eff_lin_mN_m": 333.33333333333337,
+      "DeltaSigma_eff_lin_over_Sigma_c": 4.62962962962963,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Double_conc",
+      "surfactant": "S11S",
+      "n_carbon": 11,
+      "c0_mol_m3": 2.9,
+      "c0_over_CMC": 0.17597087378640774,
+      "measured_sigma_mN_m": 62.0,
+      "DeltaSigma_0_meas_mN_m": 10.0,
+      "DeltaSigma_0_Frumkin_mN_m": 8.298469637193824,
+      "DeltaSigma_0_Langmuir_mN_m": 5.929132295158383,
+      "static_residual_Frumkin_mN_m": -1.7015303628061762,
+      "Lambda_d": 0.019999999999999997,
+      "Lambda_d_bounds": [
+        0.011666666666666665,
+        0.0325
+      ],
+      "La": 0.453125,
+      "La_bounds": [
+        0.25375,
+        0.754
+      ],
+      "theta_0_Frumkin": 0.5457989424066975,
+      "theta_0_Langmuir": 0.3118279569892473,
+      "C_monolayer_capacity": 11.328125,
+      "C_bounds": [
+        7.25,
+        17.4
+      ],
+      "DeltaSigma_eff_lin_mN_m": 250.00000000000003,
+      "DeltaSigma_eff_lin_over_Sigma_c": 3.4722222222222228,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Double_conc",
+      "surfactant": "S12S",
+      "n_carbon": 12,
+      "c0_mol_m3": 1.7,
+      "c0_over_CMC": 0.20987654320987656,
+      "measured_sigma_mN_m": 59.0,
+      "DeltaSigma_0_meas_mN_m": 13.0,
+      "DeltaSigma_0_Frumkin_mN_m": 9.763312199861382,
+      "DeltaSigma_0_Langmuir_mN_m": 6.759967404418376,
+      "static_residual_Frumkin_mN_m": -3.2366878001386183,
+      "Lambda_d": 0.039999999999999994,
+      "Lambda_d_bounds": [
+        0.02333333333333333,
+        0.065
+      ],
+      "La": 0.53125,
+      "La_bounds": [
+        0.2975,
+        0.884
+      ],
+      "theta_0_Frumkin": 0.6142004035661357,
+      "theta_0_Langmuir": 0.3469387755102041,
+      "C_monolayer_capacity": 6.640625000000001,
+      "C_bounds": [
+        4.25,
+        10.2
+      ],
+      "DeltaSigma_eff_lin_mN_m": 162.50000000000003,
+      "DeltaSigma_eff_lin_over_Sigma_c": 2.2569444444444446,
+      "exceeds_Sigma_c_72": true
+    },
+    {
+      "conc_level": "Double_conc",
+      "surfactant": "S13S",
+      "n_carbon": 13,
+      "c0_mol_m3": 0.88,
+      "c0_over_CMC": 0.20488940628637953,
+      "measured_sigma_mN_m": 63.0,
+      "DeltaSigma_0_meas_mN_m": 9.0,
+      "DeltaSigma_0_Frumkin_mN_m": 10.105195702275005,
+      "DeltaSigma_0_Langmuir_mN_m": 6.95305690732591,
+      "static_residual_Frumkin_mN_m": 1.1051957022750045,
+      "Lambda_d": 0.07999999999999999,
+      "Lambda_d_bounds": [
+        0.04666666666666666,
+        0.13
+      ],
+      "La": 0.55,
+      "La_bounds": [
+        0.308,
+        0.9152
+      ],
+      "theta_0_Frumkin": 0.6282811258590293,
+      "theta_0_Langmuir": 0.3548387096774194,
+      "C_monolayer_capacity": 3.4375000000000004,
+      "C_bounds": [
+        2.2,
+        5.28
+      ],
+      "DeltaSigma_eff_lin_mN_m": 56.25000000000001,
+      "DeltaSigma_eff_lin_over_Sigma_c": 0.7812500000000001,
+      "exceeds_Sigma_c_72": false
+    },
+    {
+      "conc_level": "Double_conc",
+      "surfactant": "S14S",
+      "n_carbon": 14,
+      "c0_mol_m3": 0.53,
+      "c0_over_CMC": 0.2523809523809524,
+      "measured_sigma_mN_m": 64.0,
+      "DeltaSigma_0_meas_mN_m": 8.0,
+      "DeltaSigma_0_Frumkin_mN_m": 10.637884602946295,
+      "DeltaSigma_0_Langmuir_mN_m": 7.254055625741893,
+      "static_residual_Frumkin_mN_m": 2.6378846029462952,
+      "Lambda_d": 0.13999999999999999,
+      "Lambda_d_bounds": [
+        0.08166666666666667,
+        0.2275
+      ],
+      "La": 0.5796875,
+      "La_bounds": [
+        0.324625,
+        0.9646000000000001
+      ],
+      "theta_0_Frumkin": 0.648922076247968,
+      "theta_0_Langmuir": 0.36696340257171123,
+      "C_monolayer_capacity": 2.0703125000000004,
+      "C_bounds": [
+        1.3250000000000004,
+        3.1799999999999997
+      ],
+      "DeltaSigma_eff_lin_mN_m": 28.571428571428573,
+      "DeltaSigma_eff_lin_over_Sigma_c": 0.39682539682539686,
+      "exceeds_Sigma_c_72": false
+    }
+  ],
+  "summary_statistics": {
+    "n_cases": 21,
+    "n_cases_exceeding_Sigma_c_72": 14,
+    "Lambda_d_range": [
+      0.0028,
+      0.13999999999999999
+    ],
+    "La_range": [
+      0.1140625,
+      0.5796875
+    ],
+    "theta_0_Frumkin_range": [
+      0.12476453131784164,
+      0.648922076247968
+    ],
+    "C_range": [
+      0.5859375,
+      97.65625
+    ],
+    "c0_over_CMC_range": [
+      0.03934624697336562,
+      0.2523809523809524
+    ],
+    "DeltaSigma_eff_lin_range_mN_m": [
+      10.714285714285715,
+      1785.7142857142858
+    ]
+  }
+}

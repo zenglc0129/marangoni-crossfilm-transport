@@ -1,4 +1,8 @@
 __pycache__/
-*.pyc
+*.py[cod]
+*.nbi
+*.nbc
 .venv/
 _reproduced_outputs/
+data/raw/
+.DS_Store
