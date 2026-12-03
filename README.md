@@ -1,8 +1,10 @@
 # Marangoni cross-film transport
 
-Research code and data for *Thinning-induced recovery of cross-film transport in inertial Marangoni-driven liquid sheets* by Liangcai Zeng and Guozhu Jia.
+Research code and data for *Thinning-induced recovery of cross-film transport in inertial Marangoni-driven liquid sheets* by Liangcai Zeng, Guozhu Jia, Fenghai Liu, Cong Xu and Zhaorong Zhou.
 
 This repository reproduces the eleven main figures, six supplementary figures and graphical abstract of the Word submission. It also contains the simulation fields, numerical checks and experimental analysis used to interpret those figures. The [figure guide](docs/figures.md) traces individual panels to scripts and data. The [verification record](docs/verification.md) reports which calculations were rerun.
+
+The [submission record](docs/submission_record.md) identifies the current Word files by SHA-256 and points to the numerical evidence used in the revised text.
 
 ## Install
 
